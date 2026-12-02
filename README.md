@@ -10,7 +10,7 @@ This repository contains CoNLL-U annotations for Classical Chinese texts from fo
 - `Classical_Chinese_Feasibility.ipynb`: exploratory analysis of standalone occurrences of 仁, 道, and 天. It uses the CoNLL-U files to locate target tokens, creates contextual embeddings with `ethanyt/guwenbert-base`, and clusters those embeddings separately for each target word.
 - `pilot_outputs/`: saved outputs from the feasibility notebook, including occurrence samples, embeddings, cluster assignments, review files, and plots.
 
-The current annotation set contains 60 files per collection. The tagging script selects files in sorted path order independently within each requested section. The committed set can be regenerated from the source corpus with `--offset 10 --limit 50` per section.
+The current annotation set contains 60 files per collection. The tagging script selects files in sorted path order independently within each requested section. 
 
 ## Model and method
 

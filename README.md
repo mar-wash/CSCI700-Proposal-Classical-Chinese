@@ -24,18 +24,18 @@ The model is published under the Apache-2.0 license. This does not determine the
 
 Each non-comment row represents a token and has ten tab-separated columns:
 
-| Column | Meaning |
-| --- | --- |
-| ID | Token number within the sentence/chunk |
-| FORM | Token text |
-| LEMMA | Lemma, when supplied by the pipeline |
-| UPOS | Universal part-of-speech tag, such as `NOUN`, `VERB`, or `PART` |
-| XPOS | Language-specific part-of-speech tag (often `_` here) |
-| FEATS | Grammatical features, such as `Polarity=Neg` |
-| HEAD | Head token ID for the dependency parse (`0` marks the root) |
-| DEPREL | Dependency relation to the head, such as `nsubj` or `conj` |
-| DEPS | Enhanced dependency relations (often `_`) |
-| MISC | Other information, including `SpaceAfter=No` |
+| Column | Meaning                                                         |
+| ------ | --------------------------------------------------------------- |
+| ID     | Token number within the sentence/chunk                          |
+| FORM   | Token text                                                      |
+| LEMMA  | Lemma, when supplied by the pipeline                            |
+| UPOS   | Universal part-of-speech tag, such as `NOUN`, `VERB`, or `PART` |
+| XPOS   | Language-specific part-of-speech tag (often `_` here)           |
+| FEATS  | Grammatical features, such as `Polarity=Neg`                    |
+| HEAD   | Head token ID for the dependency parse (`0` marks the root)     |
+| DEPREL | Dependency relation to the head, such as `nsubj` or `conj`      |
+| DEPS   | Enhanced dependency relations (often `_`)                       |
+| MISC   | Other information, including `SpaceAfter=No`                    |
 
 An underscore (`_`) means the field has no value. Blank lines separate parsed sentences/chunks.
 
@@ -66,3 +66,19 @@ HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python3 scripts/tag_classical_chinese.py \
 ## Feasibility notebook notes
 
 The notebook uses the CoNLL-U tokenization to count target characters only when they are represented as standalone tokens. It then embeds a context window around each occurrence with GuwenBERT and applies KMeans (`k=3`) separately to each target word. UPOS tags are not clustering features; annotation quality can still affect which occurrences enter the analysis. The clusters are exploratory and may reflect topic, genre, author, or grammatical role as well as meaning. Review the exported contexts before interpreting clusters as semantic categories.
+
+## Sense Label Definitions
+
+Label Definition
+COSMOLOGICAL Relates to the nature of the universe, existence, or how the natural world works.
+CULTIVATION Refers to practices aimed at improving or developing oneself physically, mentally, or spiritually.
+EMOTION Refers to feelings, desires, or emotional states.
+MEDICAL Relates to health, illness, treatment, or how the body functions.
+METHOD Describes a way of doing something or achieving a particular goal.
+MIND Refers to thinking, understanding, awareness, or intention.
+MORAL Relates to ethics, virtues, or how one should behave.
+ORGAN Refers directly to a bodily organ or anatomical structure.
+PHYSICAL Refers to something concrete or material, such as a road, air, or breath.
+SPIRITUAL Relates to religious beliefs, enlightenment, or spiritual understanding.
+SPIRITUAL_MIND Refers to the mind or consciousness in the context of spiritual or religious teachings.
+INVALID The character does not carry a clear, independent meaning in the given passage and cannot be reliably categorized.
